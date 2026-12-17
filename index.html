@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Soball</title>
+<script>
+(function () {
+  var langs = ["en","pl","es"], pick = null;
+  try { pick = localStorage.getItem('soballDeckLang'); } catch (e) {}
+  if (langs.indexOf(pick) < 0) {
+    var prefs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length && !pick; i++) {
+      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (langs.indexOf(code) >= 0) pick = code;
+    }
+  }
+  location.replace((langs.indexOf(pick) >= 0 ? pick : 'en') + '.html' + location.hash);
+})();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0A1310; color: #F4F7F5; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+  main { text-align: center; }
+  h1 { font-family: "Arial Black", Arial, sans-serif; letter-spacing: .3em; font-size: 28px; }
+  a { display: inline-block; margin: 8px; padding: 12px 26px; border-radius: 999px; border: 2px solid #10B981;
+      color: #6EE7B7; text-decoration: none; font-size: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SOBALL</h1>
+  <a href="en.html" hreflang="en" lang="en">English</a>
+  <a href="pl.html" hreflang="pl" lang="pl">Polski</a>
+  <a href="es.html" hreflang="es" lang="es">Español</a>
+</main>
+</body>
+</html>
